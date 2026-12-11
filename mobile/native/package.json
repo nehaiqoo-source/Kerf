@@ -1,0 +1,38 @@
+{
+  "create-solana-dapp": {
+    "instructions": [
+      "Open this project in Android Studio, or build it from the command line:",
+      "+./gradlew build"
+    ],
+    "rename": {
+      "Kotlin Compose Minimal": {
+        "paths": [
+          "app"
+        ],
+        "to": "{{name}}"
+      }
+    },
+    "versions": {
+      "adb": "33.0.0"
+    }
+  },
+  "description": "Kerf Token Trail, a native Kotlin/Jetpack Compose Solana game with CoinGecko evidence and Seeker Connect.",
+  "displayName": "Kerf Pocket",
+  "keywords": [
+    "android",
+    "jetpack-compose",
+    "kotlin",
+    "mobile-wallet-adapter",
+    "seeker-connect",
+    "solana"
+  ],
+  "name": "kerf-native-android",
+  "private": true,
+  "scripts": {
+    "build": "./gradlew build",
+    "ci": "npm run build",
+    "test": "./gradlew test"
+  },
+  "usecase": "Mobile",
+  "version": "0.3.0"
+}

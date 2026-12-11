@@ -1,55 +1,98 @@
-# Kerf Pocket — standalone Android APK
+# Kerf Pocket — native Android
 
-A second look before you swap.
+**A second look before you swap.**
 
-**Version 0.2.0 packages the app inside the APK.** Install `artifacts/kerf-pocket.apk` directly on Android. Home, the Easy game, controls, fonts, icons/monograms, practice cases and saved game progress work without a laptop, USB forwarding or internet. This is a debug-signed development APK, not a store release.
+A native Solana token puzzle: swipe matching tokens, explore live CoinGecko market missions, inspect a token from a camera QR or mint address, and sign a local game receipt with your Android wallet. Kotlin + Jetpack Compose, scaffolded with the official `solana-mobile` CLI. This v0.3 app has no WebView.
 
-## Install directly
+[Download installable APK](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.3.0/kerf-native.apk) · [Release and checksum](https://github.com/nehaiqoo-source/Kerf/releases/tag/v0.3.0) · [Demo script](NATIVE-DEMO.md) · [Validation](NATIVE-VALIDATION.md)
 
-Transfer `artifacts/kerf-pocket.apk` to your Android phone, open it, allow installation from your chosen file/browser app when Android asks, and install **Kerf Pocket**. Tap **Play Token Trail** or bottom **Play**. Easy progress and Best are saved on that phone. They are not ranked reward points. No computer command is required for direct installation or offline play.
+## Install and play
 
-`artifacts/kerf-pocket-local.apk` is retained as a compatibility download name and now contains the same standalone build. The old localhost-loading build has been replaced.
+1. Download `kerf-native.apk` on Android 9 or newer. Open it, allow installation from your download app if prompted, and install Kerf Pocket.
+2. Swipe the board. Matching token tiles merge; points come from merges. Tap **Demo board** in Easy practice for a reproducible starting position; one left swipe earns 116 points.
+3. Tap a tile or **Market** for its price, provider timestamp, retrieval timestamp and mint. Tap **Inspect** for live mint permissions, price and sampled pool reserves.
+4. **Scan** opens the native QR camera, or accepts a pasted Solana mint. Camera frames stay on the phone. Only the decoded mint goes to the proxy.
+5. **Wallet** selects devnet/mainnet, connects through native Seeker Connect / Mobile Wallet Adapter and signs a receipt. Android needs a compatible wallet. The app verifies Ed25519 locally against the connected key and exact message.
 
-## What needs an online backend
+This is a **debug-signed test APK**, suitable for direct hackathon testing, not a Solana dApp Store release. If a previous prototype has a conflicting signing key, uninstall it first; uninstalling clears its local progress. No laptop, local server or USB forwarding is required for the downloaded APK.
 
-Live CoinGecko prices/pools, Jupiter quote checks, persistent wallet watch/inbox, server-verified Hard games and reward claims need a hosted Kerf service. **No public backend has been deployed.** The bundled app reports `ONLINE_SERVICE_UNCONFIGURED` for these APIs instead of contacting localhost or fabricating live prices. Planned token rewards remain unpriced/unfunded; no reward becomes claimable from local Easy points.
+## What is live
 
-`prototypes/risk-grid/.env.local` may later contain `VITE_KERF_API_BASE_URL` with a reviewed HTTPS API origin. This is a **public URL only**, never an API key. Rebuild the APK after changing it. The current local server is not automatically safe to expose: review [hosting requirements](hosting/README.md), configure authentication/CORS/rate limits, and obtain deployment approval first. Existing browser/local-server workflows continue to work as before.
+The APK calls `https://kerf-native-proxy.vercel.app`. Its public read-only endpoints are `/api/health`, `/api/market`, and `/api/token?mint=...`. CoinGecko credentials exist only in Vercel's server environment. No key is embedded in the APK. Errors remain visible; live mode never substitutes fixtures.
 
-CoinGecko, Jupiter, RPC credentials and model keys stay in the server's environment. They never belong in APK/VITE variables. Missing model configuration and reward funding remain visible limitations.
+Practice gameplay works offline. Prices and evidence need internet. The **Demo board is synthetic gameplay**; its market prices still come from live CoinGecko. Prices always describe Solana mainnet assets, even when the wallet is on devnet. No devnet token is presented as redeemable mainnet value.
 
-## Build and developer checks
+## How CoinGecko API is used
 
-Requires Node, JDK 21+, Android SDK and internet to fetch build dependencies:
+[Market data powered by CoinGecko](https://www.coingecko.com/en/api).
+
+- `/coins/markets` batches the curated Solana collection. Prices appear on tiles; the largest absolute 24h move among fresh collection rows sets a market mission. This is game context, not a profit recommendation.
+- `/onchain/simple/networks/solana/token_price/{mint}` supplies the inspected token's USD price.
+- `/onchain/networks/solana/tokens/{mint}/pools` supplies up to 20 sampled pools. We show the largest reported USD reserve and sample count, not total liquidity or guaranteed execution depth.
+- Provider time is distinct from retrieval time. Market missions require provider updates within 180 seconds; unavailable provider times remain unknown. Onchain responses without provider time are explicitly marked as such. No safe-token rating is produced.
+
+The proxy validates identities, mints and positive decimal prices; uses timeouts, GET-only routes, caching, bounded concurrency and a best-effort per-instance rate limit. This limiter is not a distributed abuse control. Holder endpoints are not a native dependency.
+
+## How Solana Mobile is used
+
+Created using:
 
 ```sh
-cd /Users/ankitkhandelwal/Kerf/mobile
-npm run doctor
-npm run build:android
-npm run test:webshell
-npm run test:android
+npx solana-mobile@latest create mobile/native --template kotlin-compose-minimal --skip-git --skip-install --skip-init
 ```
 
-`build:android` builds the React app, copies the production `dist` into Android assets, compiles the APK, runs lint and writes the APK plus SHA-256 under `artifacts/`. `test:android` requires exactly one booted test emulator. It removes the old port-3002 reverse, disables emulator Wi-Fi/data for the native test, restores connectivity afterwards, and tests bundled startup, wallet option discovery, touch scoring, saved-game reload and Back behavior. It does not authorize/sign a wallet or move funds. Test screenshots are written only to the test emulator's `Pictures/Kerf` folder.
+Native Compose UI, camera QR input, touch gestures and haptics run on Android. Official Seeker Connect 0.2.0 uses its local Mobile Wallet Adapter transport, with explicit wallet approval. Confirmed Solana RPC reads inspect mint/freeze authorities and token decimals. Wallet receipts include network, connected address, local score, milestone token, nonce and issue time. They authorize no transaction. The SDK returns message plus appended signature; both exact message and signature are checked.
 
-Optional USB developer installation (not needed by users who install the APK directly):
+## Build from source
+
+Requires Node 24 for the proxy, JDK 21, Android SDK with platform 37, and internet for Gradle dependencies. The CLI doctor identifies missing tools.
 
 ```sh
-npm run install:android
-# If multiple authorized devices are attached:
-npm run install:android -- DEVICE_SERIAL
+cd /Users/ankitkhandelwal/Kerf
+npm --prefix mobile run doctor
+npm --prefix mobile run build:android
+# Optional USB installation; users can install the APK directly instead:
+npm --prefix mobile run install:android
 ```
 
-This installer only installs and opens the app; it does not forward any server port.
+`build:android` compiles Kotlin, runs 11 JVM tests and Android lint, then writes `mobile/artifacts/kerf-native.apk` and its SHA-256. `mobile/native/gradle.properties` contains only the public proxy URL (`KERF_API_BASE`), never a secret. `KERF_API_BASE` may be overridden with a Gradle property for a different HTTPS origin. SDK `local.properties` is ignored.
 
-## Android integration
+For the live emulator flow, boot exactly one **test emulator**, install the official Fake Wallet, then run:
 
-- The official Solana Mobile WebView shell loads bundled files through AndroidX `WebViewAssetLoader` at Android's reserved HTTPS asset origin.
-- System-bar insets, portrait layout, Kerf launcher/splash branding and a prominent Play action.
-- Native Back closes dialogs or returns a section to Home. Downward game swipes cannot reload the page.
-- Local Easy checkpoints validate board/amount structure and recover safely from corrupt storage. They never qualify a ranked prize.
-- Mobile Wallet Adapter is registered on Android for Devnet/Mainnet; bundled identity is the app name, without pretending to own Android's asset domain. Actual wallet authorization still needs a compatible installed wallet and device approval.
-- Camera permission is scoped to the configured app origin/video resource. QR decoding stays local. File/content access and third-party cookies are disabled.
-- The app has no private key, embedded AI model, native funds-moving bridge or Android monitoring/push service. A deployed persistent server worker would provide background wallet monitoring.
+```sh
+npx solana-mobile@latest device install fakewallet --device emulator-5554
+npm --prefix mobile run test:android
+```
 
-[VALIDATION.md](VALIDATION.md) separates actual native tests from browser fixtures and unverified real-wallet/device behavior. Native screenshots are in `screenshots/`. CoinGecko attribution and source/timestamp receipts remain in the app; a game score never establishes token safety.
+The test approves only the official Fake Wallet package, signs a harmless message, checks native UI/gameplay/live market/mint evidence and verifies the signature. It never targets a personal phone. Live APIs must be available for this integration test.
+
+Proxy setup:
+
+```sh
+npm --prefix mobile/proxy ci
+npm --prefix mobile/proxy test
+# Copy only if the file does not already exist:
+test -f mobile/proxy/.env.local || cp mobile/proxy/.env.example mobile/proxy/.env.local
+# Put your CoinGecko Pro key in the private file, or Vercel Production environment.
+vercel deploy --prod --cwd mobile/proxy
+```
+
+The example contains placeholders only. Native proxy deployment is independent of the original Next.js/SQLite worker. Jupiter is not used by this native build; its original quote guard remains in the local research dashboard.
+
+## What was built during the hackathon
+
+The earlier browser game informed the design. Native v0.3 newly implements the puzzle engine in Kotlin, Compose screens, animated tile colors, touch/haptic controls, persistent local progress, CoinGecko-backed missions, QR/mint evidence, native wallet connection, independently verified message receipts, the deployed read-only proxy, native tests and screenshots. Historical browser/webshell code is retained separately and excluded from the mobile entry. No Trading submission was modified.
+
+## Limits
+
+Easy and Hard are **practice**. Neither reserves a reward. The first-10/$10 milestone-token idea remains inactive: no funded pool, ranked anti-cheat service, eligibility proof, payout or NFT mint is shipped. A signed receipt proves wallet control for its message, not gameplay validity. Native v0.3 has no background wallet watcher, AI investigator, swap execution, or Jupiter UI. Those earlier research workflows are separate. Physical camera decoding and Seeker hardware have not been tested; emulator wallet testing uses official Fake Wallet on devnet. Mainnet selection is implemented but real-wallet mainnet signing was not tested.
+
+## Native screenshots
+
+| Game | Live market |
+| --- | --- |
+| ![Native token puzzle](screenshots/native/01-play.png) | ![Live CoinGecko market](screenshots/native/02-market.png) |
+| Mint evidence | Verified wallet receipt |
+| ![Native token evidence](screenshots/native/03-evidence.png) | ![Verified wallet signature](screenshots/native/04-signed-receipt.png) |
+
+The [legacy webshell](LEGACY-WEBSHELL.md) is historical and is not the APK linked above.

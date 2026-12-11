@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env*
+!.env.example
+.vercel
+
+!data/
+!data/tokens.json

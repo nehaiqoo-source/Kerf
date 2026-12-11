@@ -1,0 +1,1 @@
+export default function handler(req,res){res.setHeader('Cache-Control','no-store');res.status(200).json({service:'Kerf native read-only evidence proxy',configured:!!process.env.COINGECKO_API_KEY,mode:'live',walletWatch:false,rewardsActive:false});}

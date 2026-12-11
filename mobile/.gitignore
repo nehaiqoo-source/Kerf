@@ -3,3 +3,5 @@ artifacts/*.aab
 android/.local/
 *.keystore
 *.jks
+
+artifacts/*.mp4

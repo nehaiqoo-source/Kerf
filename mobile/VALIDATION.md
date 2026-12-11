@@ -1,3 +1,5 @@
+> Current native v0.3 results are in [NATIVE-VALIDATION.md](NATIVE-VALIDATION.md). The content below is historical webshell testing and is not evidence of native eligibility.
+
 # Kerf standalone Android validation — 11 December 2026
 
 ## Artifact
