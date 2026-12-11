@@ -1,0 +1,37 @@
+
+> kerf@0.1.0 smoke:live
+> node scripts/live-smoke.mjs
+
+{
+  "mode": "live",
+  "decision": "HOLD",
+  "advanced": false,
+  "reasons": [
+    {
+      "code": "PRICE_TIME_UNKNOWN",
+      "message": "CoinGecko did not supply a valid last-trade time for both tokens. Retrieval time cannot prove price freshness."
+    }
+  ],
+  "expectedUsdc": "57.024495379",
+  "quotedUsdc": "57.016371",
+  "shortfallPct": "0.014247",
+  "checkedAt": "2026-12-11T09:42:01.905Z",
+  "quote": {
+    "inRaw": "1000000000",
+    "outRaw": "57016371",
+    "retrievedAt": "2026-12-11T09:42:01.903Z",
+    "providerAt": null,
+    "expiresAt": null,
+    "source": "Jupiter Swap V2 /order"
+  },
+  "prices": {
+    "solUsd": "57.1108370657406",
+    "usdcUsd": "1.00151411574903710105515901421",
+    "solProviderAt": null,
+    "usdcProviderAt": null,
+    "retrievedAt": "2026-12-11T09:42:01.833Z",
+    "source": "CoinGecko onchain / solana / token_price"
+  },
+  "issues": []
+}
+Live retrieval succeeded; decision validation BLOCKED by freshness or data validity. No live PASS claimed.

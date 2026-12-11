@@ -1,0 +1,6 @@
+import {createGame,move,type Game,type Direction} from '../src/game';
+const dirs:Direction[]=['left','up','right','down'];
+const base=[65536,32768,16384,8192,512,1024,2048,4096,256,128,64,32,2,4,8,16];
+function evaluate(g:Game){if(g.over)return -1e30;if(g.highest>=2048)return 1e30;let best=-Infinity;for(let rotation=0;rotation<4;rotation++){let score=0;for(const t of g.tiles){let r=t.row,c=t.col;for(let k=0;k<rotation;k++){const temp=r;r=c;c=3-temp;}score+=t.value*base[r*4+c];}best=Math.max(best,score);}return best+(16-g.tiles.length)*20000;}
+function search(g:Game,depth:number):number{if(depth===0||g.over||g.highest>=2048)return evaluate(g);let best=-1e30;for(const d of dirs){const n=move(g,d);if(n.moves===g.moves)continue;best=Math.max(best,search(n,depth-1));}return best;}
+export function solveWin(seed:number){let game=createGame(seed);const actions:Direction[]=[];for(let i=0;i<5000&&game.highest<2048&&!game.over;i++){let best=-Infinity,chosen:Direction|null=null;for(const d of dirs){const next=move(game,d);if(next.moves===game.moves)continue;const score=search(next,2);if(score>best){best=score;chosen=d;}}if(!chosen)break;actions.push(chosen);game=move(game,chosen);}return {game,actions};}

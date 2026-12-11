@@ -1,0 +1,47 @@
+{
+  "name": "kerf-pocket-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kerf Pocket: Token Trail with Solana token icons, live CoinGecko market missions, read-only Jupiter quote comparisons and Devnet winning NFTs.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3002 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 3002 --strictPort",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "test:browser": "node tests/browser.mjs",
+    "test:resilience": "node tests/resilience.mjs",
+    "test:controls": "node tests/controls.mjs",
+    "test:wallet": "node --import tsx tests/wallet.mjs",
+    "test:market": "node tests/market.mjs",
+    "test:contest": "node --import tsx tests/contest.mjs",
+    "test:home": "node tests/home.mjs",
+    "test:mobile": "node tests/mobile.mjs"
+  },
+  "dependencies": {
+    "@metaplex-foundation/mpl-core": "^1.10.0",
+    "@metaplex-foundation/mpl-toolbox": "^0.12.0",
+    "@metaplex-foundation/umi": "^1.6.0",
+    "@metaplex-foundation/umi-bundle-defaults": "^1.6.0",
+    "@solana-mobile/wallet-standard-mobile": "^0.7.1",
+    "@solana/wallet-standard-features": "^1.5.0",
+    "@wallet-standard/app": "^1.1.1",
+    "@wallet-standard/features": "^1.1.1",
+    "bs58": "^6.0.0",
+    "decimal.js": "^10.6.0",
+    "jsqr": "^1.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0"
+  }
+}

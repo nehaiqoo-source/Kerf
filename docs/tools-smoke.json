@@ -1,0 +1,150 @@
+{
+  "checkedAt": "2026-12-11T09:26:03.022Z",
+  "kind": "Live read-tool adapter smoke; not a wallet event or AI-selected tool sequence",
+  "results": [
+    {
+      "name": "inspect_mint",
+      "mode": "live",
+      "status": "ok",
+      "facts": [
+        {
+          "id": "authority.mint",
+          "label": "Mint authority",
+          "value": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+          "source": "Solana RPC getAccountInfo (confirmed)",
+          "sourceUrl": "https://solscan.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "retrievedAt": "2026-12-11T09:26:01.913Z",
+          "providerAt": null,
+          "mode": "live"
+        },
+        {
+          "id": "authority.freeze",
+          "label": "Freeze authority",
+          "value": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+          "source": "Solana RPC getAccountInfo (confirmed)",
+          "sourceUrl": "https://solscan.io/token/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "retrievedAt": "2026-12-11T09:26:01.913Z",
+          "providerAt": null,
+          "mode": "live"
+        },
+        {
+          "id": "authority.slot",
+          "label": "Observed slot",
+          "value": "480151323",
+          "source": "Solana RPC confirmed state",
+          "sourceUrl": "https://solscan.io/block/480151323",
+          "retrievedAt": "2026-12-11T09:26:01.913Z",
+          "providerAt": null,
+          "mode": "live"
+        }
+      ],
+      "data": {
+        "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+        "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+        "decimals": 6,
+        "extensionsUnassessed": false
+      }
+    },
+    {
+      "name": "get_token_price",
+      "mode": "live",
+      "status": "ok",
+      "facts": [
+        {
+          "id": "price.usd",
+          "label": "Reported token price",
+          "value": "0.9985789269055226313612773482009372069675977",
+          "unit": "USD",
+          "source": "CoinGecko get_token_price",
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/simple/networks/solana/token_price/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "retrievedAt": "2026-12-11T09:26:02.460Z",
+          "providerAt": null,
+          "mode": "live"
+        }
+      ],
+      "data": {
+        "usd": "0.9985789269055226313612773482009372069675977",
+        "providerAt": null
+      }
+    },
+    {
+      "name": "get_pool_liquidity",
+      "mode": "live",
+      "status": "ok",
+      "facts": [
+        {
+          "id": "pools.maxReserveUsd",
+          "label": "Largest reserve among sampled pools",
+          "value": "5942900268.2683",
+          "unit": "USD",
+          "source": "CoinGecko get_pool_liquidity",
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/pools",
+          "retrievedAt": "2026-12-11T09:26:02.949Z",
+          "providerAt": null,
+          "mode": "live"
+        },
+        {
+          "id": "pools.sampleCount",
+          "label": "Pools sampled",
+          "value": "20",
+          "unit": "pools",
+          "source": "CoinGecko get_pool_liquidity",
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/pools",
+          "retrievedAt": "2026-12-11T09:26:02.949Z",
+          "providerAt": null,
+          "mode": "live"
+        }
+      ],
+      "data": {
+        "maxReserveUsd": "5942900268.2683",
+        "poolCount": 20,
+        "providerAt": null,
+        "poolAddresses": [
+          "BY8ArQQLMm1cJgwmx9to5JNNWX9vRWpQpowbqDZxTeGa",
+          "9boM6nuEuyE7XU6rEFihLek4C3SdCDH7B7o2e5vR9B1z",
+          "FKf9idvALq9JUERae8KFwpckCukUB8epqqe1SpThsWYy",
+          "6nZfZE76wXYCSnRwmpQs1Dvz9QqyYNEzffDRUccHKvQy",
+          "6yYB5GPhk3dHqAqjSnsHKGjZFzes4vDNEqNuVBHpZNXg",
+          "GCiMqrBydhwQgWq2G7JN1nXSqz71A3keEJmXyVmadS6h",
+          "4xgvoc9bQv6L5o8pJMLWMkuDen5iMCdVktwrFCgkEcv",
+          "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+          "Ga7ewswixYQFLjMUmH1wfwgD3hpuE3NRevaFKrFDtuqE",
+          "7A1oEJnZeVX1RSBuq5TePjsywmbniJoniwtt7jFawfVM",
+          "GhrdYUMuDWe85hgtkyTZQMEMh29ZMZiX57aomT1wqLy6",
+          "2Ki7rDFcq8m6Yvsr7wzDBjZGQCi9urt5me2nJUAcmxVt",
+          "B6SAGdPiczy8pExvYkbCoUAb11ZAwD2f6E2YamGwuFFt",
+          "CaWw5KT1jvMfZtRYbTTcfZsuJ8qVVH5wrN57YB4CTuL9",
+          "HMJMEdQZnXmxYmSkV63vSbksyvgS7fgpQwk9ZHMnLRVg",
+          "GKenH8qpjr169bL7xg6Nkn8RHQtCkNCdgL2SqHpA9y5h",
+          "GxqrF78HK7QGq5gdEFhfDb878dakbKWDMy8eDcXaBPTt",
+          "8EA4X4qBCZQWs7iei1BkfEcRRTZizkR8YpkpqLaBLM4X",
+          "35aFe6FhR7CnbLJE5ma8c93YJ2pkrURCTYv2GvVTAack",
+          "7QDQPV3rKZxVCL9H3w7bpHkSsUFssWRAYHqPpoY11BH"
+        ]
+      }
+    },
+    {
+      "name": "get_holders",
+      "mode": "live",
+      "status": "ok",
+      "facts": [
+        {
+          "id": "holders.topPercent",
+          "label": "Largest reported holder (may be a pool or program)",
+          "value": "20.5327",
+          "unit": "%",
+          "source": "CoinGecko get_holders",
+          "sourceUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/top_holders",
+          "retrievedAt": "2026-12-11T09:26:03.020Z",
+          "providerAt": "2026-12-11T09:21:11.527Z",
+          "mode": "live"
+        }
+      ],
+      "data": {
+        "topPercent": "20.5327",
+        "providerAt": "2026-12-11T09:21:11.527Z",
+        "sampleCount": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+artifacts/*.apk
+artifacts/*.aab
+android/.local/
+*.keystore
+*.jks

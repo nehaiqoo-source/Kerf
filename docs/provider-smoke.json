@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-12-11T09:03:43.682Z",
+  "results": [
+    {
+      "name": "Solana confirmed slot",
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-11T09:03:42.189Z",
+      "data": {
+        "slot": 480145063
+      }
+    },
+    {
+      "name": "Solana parsed mint",
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-11T09:03:42.282Z",
+      "data": {
+        "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "decimals": 6,
+        "slot": 480145064
+      }
+    },
+    {
+      "name": "CoinGecko onchain prices",
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-11T09:03:42.841Z",
+      "data": {
+        "prices": {
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "0.99744097536135649951140840252100467331856",
+          "So11111111111111111111111111111111111111112": "57.525"
+        },
+        "providerTimes": null
+      }
+    },
+    {
+      "name": "CoinGecko token pools",
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-11T09:03:43.283Z",
+      "data": {
+        "poolCount": 20,
+        "first": {
+          "address": "9boM6nuEuyE7XU6rEFihLek4C3SdCDH7B7o2e5vR9B1z",
+          "reserveUsd": "1828647396.3451"
+        }
+      }
+    },
+    {
+      "name": "CoinGecko top holders access",
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-11T09:03:43.681Z",
+      "data": {
+        "holderCount": 10,
+        "providerAt": "2026-12-11T08:49:59.904Z"
+      }
+    }
+  ]
+}

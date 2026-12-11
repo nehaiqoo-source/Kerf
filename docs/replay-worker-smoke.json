@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-11T09:38:15.513Z",
+  "result": "PASS",
+  "dashboardOpened": false,
+  "mode": "REPLAY",
+  "driver": "deterministic_replay (not AI)",
+  "eventArrivedAutomatically": true,
+  "tools": [
+    "inspect_mint",
+    "get_pool_liquidity",
+    "get_holders"
+  ],
+  "policy": "ALERT",
+  "incidentsBeforeRestart": 1,
+  "incidentsAfterRestart": 1,
+  "eventsAfterRestart": 1
+}

@@ -1,0 +1,13 @@
+{
+  "fallbackType": "webview",
+  "generatorApp": "solana-mobile",
+  "host": "localhost:3002",
+  "launcherName": "Kerf Pocket",
+  "name": "Kerf Pocket",
+  "packageId": "com.kerf.pocket",
+  "startUrl": "/",
+  "signingKey": {
+    "alias": "kerf-local",
+    "path": ".local/kerf-local.keystore"
+  }
+}

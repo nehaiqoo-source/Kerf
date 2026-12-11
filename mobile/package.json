@@ -1,0 +1,14 @@
+{
+  "name": "kerf-pocket-android",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kerf Pocket local Android APK with Solana Mobile Wallet Adapter and the Token Trail game.",
+  "type": "module",
+  "scripts": {
+    "doctor": "npx --yes solana-mobile@latest doctor",
+    "build:android": "node scripts/build-android.mjs",
+    "install:android": "node scripts/install-android.mjs",
+    "test:webshell": "npm --prefix ../prototypes/risk-grid run test:mobile",
+    "test:android": "node scripts/test-android.mjs"
+  }
+}

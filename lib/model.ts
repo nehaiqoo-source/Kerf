@@ -1,0 +1,12 @@
+export const SOL = { mint: 'So11111111111111111111111111111111111111112', decimals: 9 } as const;
+export const USDC = { mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v', decimals: 6 } as const;
+export const POLICY = { priceMaxAgeMs: 120_000, quoteMaxAgeMs: 30_000, retrievalMaxAgeMs: 30_000, futureToleranceMs: 5_000 };
+export type Mode = 'live' | 'fixture';
+export type Scenario = 'pass' | 'hold';
+export type IssueCode = 'MISSING_KEY' | 'TIMEOUT' | 'RATE_LIMITED' | 'UPSTREAM_ERROR' | 'MALFORMED_RESPONSE' | 'UNAVAILABLE';
+export type Issue = { source: 'Jupiter' | 'CoinGecko'; code: IssueCode; message: string; retrievedAt: string };
+export type Quote = { inRaw: string; outRaw: string; retrievedAt: string; expiresAt: string | null; providerAt: string | null; source: string };
+export type Prices = { solUsd: string; usdcUsd: string; solProviderAt: string | null; usdcProviderAt: string | null; retrievedAt: string; source: string };
+export type Evidence = { quote?: Quote; prices?: Prices; issues: Issue[] };
+export type ReasonCode = IssueCode | 'WITHIN_THRESHOLD' | 'SHORTFALL_EXCEEDED' | 'MISSING_QUOTE' | 'MISSING_PRICES' | 'INVALID_DATA' | 'PRICE_TIME_UNKNOWN' | 'PRICE_STALE' | 'QUOTE_EXPIRED' | 'RETRIEVAL_STALE';
+export type Receipt = { mode: Mode; scenario?: Scenario; amountSol: string; threshold: string; decision: 'PASS' | 'HOLD'; reasons: {code: ReasonCode; message: string}[]; expectedUsdc: string | null; quotedUsdc: string | null; shortfallPct: string | null; checkedAt: string; advanced: boolean; evidence: Evidence };

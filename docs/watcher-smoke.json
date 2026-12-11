@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-11T09:37:08.577Z",
+  "note": "Live RPC baseline on a synthetic public address and optional parsing of one confirmed USDC-indexed sample. This is not a worker-detected new wallet arrival or an AI run.",
+  "baseline": {
+    "ok": true,
+    "watch": {
+      "id": 1,
+      "wallet": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+      "mode": "live",
+      "active": 1,
+      "initialized": 1,
+      "baseline_slot": 480154421,
+      "created_at": "2026-12-11T09:37:08.577Z",
+      "last_check": "2026-12-11T09:37:10.782Z",
+      "last_error": null,
+      "replay_emitted": 0,
+      "replay_live_ai": 0
+    },
+    "streams": [
+      {
+        "watch_id": 1,
+        "address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+        "cursor": "5iZ7j5wScqs5WbLFeq4WHRgQZGQvi5UbPGLJyRLBvS6mVqEMAh975tbuxksrDowthjHboTTXT35Uwth7VbsjsEXt",
+        "floor_slot": 480154421,
+        "scan_head": null,
+        "scan_before": null,
+        "scanning": 0
+      }
+    ]
+  },
+  "confirmedSample": {
+    "signature": "4i1zFzsKngQhdyNZfedyJL5wMsULZsVWYPy9xpemzYxtmmhHra4duvBhBouL7tc4PwcLB78FH2Hfo7cdUo1VuUwg",
+    "sourceUrl": "https://solscan.io/tx/4i1zFzsKngQhdyNZfedyJL5wMsULZsVWYPy9xpemzYxtmmhHra4duvBhBouL7tc4PwcLB78FH2Hfo7cdUo1VuUwg",
+    "retrievedAt": "2026-12-11T09:37:11.092Z",
+    "observation": {
+      "events": [
+        {
+          "type": "token_receipt",
+          "wallet": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "rawAmount": "695914",
+          "decimals": 6,
+          "signature": "4i1zFzsKngQhdyNZfedyJL5wMsULZsVWYPy9xpemzYxtmmhHra4duvBhBouL7tc4PwcLB78FH2Hfo7cdUo1VuUwg",
+          "slot": 480154429,
+          "providerAt": "2026-12-11T09:37:10.000Z",
+          "mode": "live"
+        }
+      ],
+      "note": "OWNED_TOKEN_BALANCE_INCREASE"
+    }
+  }
+}

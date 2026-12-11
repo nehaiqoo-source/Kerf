@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    image: kerf-local
+    command: ["npm", "run", "start", "--", "--hostname", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file: .env.local
+    environment:
+      KERF_DATA_DIR: /var/lib/kerf
+    volumes:
+      - kerf-data:/var/lib/kerf
+    restart: unless-stopped
+  worker:
+    build: .
+    image: kerf-local
+    command: ["node", "--import", "tsx", "worker/main.ts"]
+    env_file: .env.local
+    environment:
+      KERF_DATA_DIR: /var/lib/kerf
+    volumes:
+      - kerf-data:/var/lib/kerf
+    restart: unless-stopped
+volumes:
+  kerf-data:
