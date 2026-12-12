@@ -9,6 +9,7 @@ import android.webkit.WebView
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
@@ -48,5 +49,31 @@ class NativeKerfFlowTest {
   ui.waitUntil(20000){ui.onAllNodesWithTag("signature-verified").fetchSemanticsNodes().isNotEmpty()}
   ui.onNodeWithTag("signature-verified").performScrollTo().assertTextEquals("Signature verified")
   shot("native-signed")
+  lateinit var vm:MainViewModel
+  ui.runOnIdle{vm=ViewModelProvider(ui.activity)[MainViewModel::class.java];vm.difficulty(true)}
+  ui.onNodeWithTag("nav-Play").performClick()
+  ui.waitUntil(30000){!vm.uiState.value.rewardBusy&&vm.uiState.value.rewardReceipt?.optBoolean("active")==true}
+  assertFalse("Use an unclaimed official Fake Wallet for reward integration",vm.uiState.value.rewardReceipt?.optBoolean("claimed")==true)
+  var won=false
+  for(attempt in 0 until 8){
+   ui.onNodeWithTag("play-screen").performScrollToNode(hasTestTag("start-reward-run"));ui.onNodeWithTag("start-reward-run").performClick()
+   ui.waitUntil(30000){!vm.uiState.value.rewardBusy&&vm.uiState.value.rewardRun!=null}
+   for(step in 0 until 2000){
+    var advanced=false
+    ui.runOnIdle{val state=vm.uiState.value;if(state.game.score<1000&&!state.game.over){val options=Move.entries.map{it to GameEngine.move(state.game,it,true)}.filter{it.second!=state.game};val best=options.sortedWith(compareByDescending<Pair<Move,TrailGame>>{it.second.board.count{v->v==0}}.thenByDescending{it.second.score}).firstOrNull();if(best!=null){vm.move(best.first);advanced=true}}}
+    if(!advanced)break
+   }
+   won=vm.uiState.value.game.score>=1000
+   if(won)break
+   ui.runOnIdle{vm.newGame()}
+  }
+  assertTrue("A real Hard transcript must reach 1000; no injected score",won)
+  ui.onNodeWithTag("play-screen").performScrollToNode(hasTestTag("claim-devnet"));ui.onNodeWithTag("claim-devnet").assertIsEnabled();shot("native-reward-ready")
+  ui.onNodeWithTag("claim-devnet").performClick();approveFakeWallet()
+  ui.waitUntil(50000){ui.onAllNodesWithTag("reward-claimed").fetchSemanticsNodes().isNotEmpty()}
+  ui.onNodeWithTag("reward-claimed").performScrollTo().assertTextEquals("Reward claimed on devnet")
+  assertEquals("devnet",vm.uiState.value.rewardReceipt!!.getString("network"))
+  assertEquals("10000000",vm.uiState.value.rewardReceipt!!.getString("balanceRaw"))
+  shot("native-reward-claimed")
  }
 }

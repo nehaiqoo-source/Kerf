@@ -20,5 +20,5 @@ if(result.status!==0)process.exit(result.status??1);
 if(mode==='build'){
  const output=resolve(mobile,'artifacts/kerf-native.apk');mkdirSync(dirname(output),{recursive:true});copyFileSync(resolve(native,'app/build/outputs/apk/debug/app-debug.apk'),output);
  const sha=createHash('sha256').update(readFileSync(output)).digest('hex');writeFileSync(output+'.sha256',sha+'  kerf-native.apk\n');
- console.log('Native Kerf APK: '+output+' (debug signed test distribution; no prize payouts).');
+ console.log('Native Kerf APK: '+output+' (debug signed; devnet test rewards only, no mainnet payouts).');
 }

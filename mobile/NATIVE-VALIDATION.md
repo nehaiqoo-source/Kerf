@@ -1,3 +1,40 @@
+# Native v0.4 validation — 12 December 2026
+
+| Check | Actual result |
+| --- | --- |
+| Native compilation / JVM / lint | APK build passed; 12 Kotlin tests passed; lint 0 errors, 18 warnings |
+| Proxy tests | 14 passed, including seeded Hard replay, ticket tampering/expiry, missing score, invalid transcript/signatures, marker namespace and mainnet-genesis rejection |
+| Real devnet token setup | Isolated issuer and six-decimal KERF TEST mint created on verified Solana devnet |
+| Real chain smoke | 82-move server-replayed Hard proof received 10 tokens and one Metaplex Core NFT; token balance and NFT owner independently checked |
+| Duplicate and restart recovery | Same proof repeated in a fresh process: already claimed; balance stayed 10, no extra token/NFT issuance |
+| Public reward API | Anonymous request returned 200, active devnet campaign, confirmed reward receipt and token balance |
+| Native Android integration | Passed on Android 15/API35 arm64: swipe/market/evidence/connect/sign, start a ticketed Hard run, 106 valid game-engine moves reach exactly 1000, native Claim button signs, server pays, UI shows confirmed reward and raw token balance 10000000 |
+| Mainnet | No mainnet transaction performed; claim service rejects non-devnet genesis and ticket network |
+
+Actual native receipt: [public evidence JSON](../docs/evidence/devnet-reward-native.json). [Confirmed native claim](https://explorer.solana.com/tx/4QbHt3ZMi8xK4PwUwhpbt4bzEUZUfvFxy9HPXkC8ZMm1dRUqe8YwYJoAvNgBMo9NjCzTfMtKe2APVhJUvryepyfc?cluster=devnet). It used the official Fake Wallet; the game moves were automated through the real native engine, not a manually played match or an injected score.
+
+Two of ten campaign slots were consumed by actual validation claims; eight remained at validation time. The app reads the current count from devnet and does not show a fabricated empty prize pool.
+
+The public faucet was unavailable. The isolated reward issuer was funded with 0.1 devnet test SOL from the existing local wallet's devnet balance. No mainnet balance was used. Issuer private configuration stays outside the repo and in Vercel server secrets. The NFT uses hosted JSON/SVG metadata; no permanent decentralized metadata-storage claim is made.
+
+Fixed during verification: Kotlin local-function syntax; Vercel Node 24 incompatibility between rpc-websockets and ESM-only uuid (compatible transitive version pinned); integration test scrolling to an off-screen lazy-list action. The final checks above passed after fixes.
+
+Known limits: debug-signed test APK, physical phone/camera/Seeker not tested, centrally operated devnet issuer, one wallet is not one person, replay verification does not stop bots, finite sponsored test SOL, SDK dependency-tree npm audit advisories remain. Mainnet rewards, real USDC payouts and mainnet NFT issuance remain inactive. No hackathon form was submitted.
+
+Reproduce build and offline policy checks:
+
+```sh
+npm --prefix mobile/proxy ci
+npm --prefix mobile/proxy test
+npm --prefix mobile run build:android
+```
+
+`npm --prefix mobile run test:android` uses exactly one emulator and official Fake Wallet. It performs a **real devnet claim**, consumes one of the ten campaign slots for a new wallet and spends issuer test SOL. Do not rerun it casually or target a personal phone. The app's native claim proof/run survives normal app restarts; claim deduplication itself uses onchain markers.
+
+---
+
+## Historical v0.3 checks
+
 # Native v0.3 validation — 11 December 2026
 
 These are actual checks, separated from the earlier webshell and dashboard results.

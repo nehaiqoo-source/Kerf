@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-12-12T03:14:33.860Z",
+  "test": "Automated native Android test using official Fake Wallet; real devnet transaction",
+  "owner": "EU4q6aECchzN9eLNLqb6fcSxRFtDhVsti9qpMhFgRczU",
+  "assetUri": "https://kerf-native-proxy.vercel.app/api/badge?score=1000&tier=4",
+  "network": "devnet",
+  "campaign": "kerf-devnet-v1",
+  "active": true,
+  "mainnetActive": false,
+  "mint": "9r8j3cc93QseZiEy9T7QeHfLQHgMd72y5f7QGBi1EYvg",
+  "amount": 10,
+  "symbol": "KERF TEST",
+  "threshold": 1000,
+  "limit": 10,
+  "claimedSlots": 2,
+  "claimed": true,
+  "issuer": "9P91hHsAGwpziWm6qjEFGRHJVvi2e4LpYa6hSzwE6pG",
+  "asset": "6aEXgbFxJsZpxa6pEjJxCtiK7AyQUnfwJygyVrapPhQv",
+  "signature": "4QbHt3ZMi8xK4PwUwhpbt4bzEUZUfvFxy9HPXkC8ZMm1dRUqe8YwYJoAvNgBMo9NjCzTfMtKe2APVhJUvryepyfc",
+  "tokenAccount": "CoiwHkjtkw69528LbLzQEcp7bpC23eBb5PLrn6LL9H4S",
+  "balanceRaw": "10000000"
+}
