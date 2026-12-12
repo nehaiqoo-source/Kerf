@@ -8,7 +8,7 @@ A native Solana token puzzle: swipe matching tokens, explore live CoinGecko mark
 
 ## Full narrated walkthrough
 
-[Watch or download the current 2:53 demo](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-v04-full-demo-hinglish.mp4?download=1). Actual app capture with synthetic Hinglish narration and English chapter labels: gameplay, live prices/missions, native camera/mint evidence, network selection, official Fake Wallet connect/sign, automated real Hard moves and an actual devnet token/NFT claim. [Recording method and transcript](demo/README.md).
+[Watch or download the current 2:55 demo](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-v04-full-demo-english.mp4?download=1). Actual app capture with synthetic English narration and English chapter labels: gameplay, live prices/missions, native camera/mint evidence, network selection, official Fake Wallet connect/sign, automated real Hard moves and an actual devnet token/NFT claim. [Recording method and transcript](demo/README.md).
 
 ## Install and play
 

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "01-play",
+    "title": "A second look before you swap.",
+    "label": "NATIVE ANDROID \u00b7 LIVE RECORDING",
+    "caption": "Touch-first Solana token puzzle. Kotlin + Jetpack Compose.",
+    "text": "Meet Kerf Pocket: a second look before you swap. This native Android app combines a Solana token puzzle, live Coin Gecko market missions, token evidence, and wallet verified rewards. This is actual emulator footage, edited for the walkthrough.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "02-controls",
+    "title": "Swipe tokens. Build your trail.",
+    "label": "SYNTHETIC PRACTICE BOARD \u00b7 LIVE PRICES",
+    "caption": "Swipe + arrow controls. Local score, best and saved progress.",
+    "text": "Swipe matching tokens to merge them and build your collection. The app tracks score, best score, and moves, with arrow controls too. This prepared board is clearly a practice scenario. Easy mode never earns rewards.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "03-mission",
+    "title": "Market data drives the mission.",
+    "label": "LIVE \u00b7 COINGECKO",
+    "caption": "Fresh collection prices choose the largest absolute 24-hour move.",
+    "text": "Coin Gecko data drives the experience. The largest absolute twenty four hour move among fresh collection prices creates a market mission. Select its token to explore the evidence. Market movement provides context, not a recommendation to buy.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "04-market",
+    "title": "See the source and its time.",
+    "label": "LIVE \u00b7 COINGECKO MARKET DATA",
+    "caption": "Provider update time is separate from retrieval time. Keys stay server-side.",
+    "text": "The Market screen shows price, daily change, and source attribution. Provider update time is separate from retrieval time: fetching data does not prove it is fresh. Refresh requests new data through our deployed backend. API keys stay server side.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "05-camera",
+    "title": "Scan a mint, or paste an address.",
+    "label": "NATIVE CAMERA \u00b7 ANDROID EMULATOR",
+    "caption": "Camera opened on emulator. Physical QR decoding is not demonstrated.",
+    "text": "Scan opens the native QR camera. This is an emulator camera preview; physical phone decoding is not demonstrated. You can also paste a Solana mint address for live checks. Camera frames stay on the device.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "06-evidence",
+    "title": "Evidence before assumptions.",
+    "label": "LIVE \u00b7 SOLANA RPC + COINGECKO",
+    "caption": "Mint/freeze authorities, onchain price and sampled pool reserves.",
+    "text": "Confirmed Solana RPC reads identify mint and freeze authorities. Coin Gecko supplies the onchain price and sampled pool reserves. Each check shows its source and timestamps. Reserves are not guaranteed execution depth, and missing evidence never means a token is safe.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "07-network",
+    "title": "Two networks. Clear boundaries.",
+    "label": "DEVNET + MAINNET SELECTOR",
+    "caption": "Mainnet market data. Reward issuance is strictly devnet-only.",
+    "text": "The wallet supports devnet and mainnet selection. Market prices describe real mainnet assets, independently of that choice. Reward issuance is strictly devnet only. Test rewards are not real USDC or ten dollars, and mainnet payouts remain disabled.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "08-connect",
+    "title": "Native wallet approval.",
+    "label": "OFFICIAL FAKE WALLET \u00b7 DEVNET",
+    "caption": "Seeker Connect over Mobile Wallet Adapter. No seed phrases requested.",
+    "text": "Here we connect through native Seeker Connect over Mobile Wallet Adapter. This demonstration uses the official Fake Wallet. The user explicitly approves the connection. Kerf never asks for a seed phrase or a private wallet key.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "09-sign",
+    "title": "Verify the exact signed message.",
+    "label": "REAL SIGNATURE \u00b7 TEST WALLET",
+    "caption": "Independent Ed25519 verification. A profile signature does not prove gameplay.",
+    "text": "Signing a profile receipt proves control of the connected wallet for that exact message. Kerf independently verifies its signature. This step does not send a transaction or move funds, and a profile signature alone does not prove a game score.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "10-hard",
+    "title": "A replay-verified Hard run.",
+    "label": "AUTOMATED REAL MOVES \u00b7 NO INJECTED SCORE",
+    "caption": "Server-signed seed + complete move transcript. Reach 1,000 points.",
+    "text": "Rewards require a new server ticketed Hard run. To keep this demo short, actual engine moves are automated; no score is injected. The server replays the complete transcript. Reaching one thousand points unlocks the claim action.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "11-claim",
+    "title": "Claim tokens and the winning NFT.",
+    "label": "ACTUAL DEVNET TRANSACTION",
+    "caption": "10 KERF TEST + one Metaplex Core NFT. Exact claim requires wallet approval.",
+    "text": "Choose Claim tokens and NFT, then approve the exact claim message in the wallet. The server verifies both the signature and the Hard game proof. It issues ten Kerf test tokens and a Metaplex Core winning NFT to that wallet on devnet.",
+    "voiceLabel": "Synthetic English narration"
+  },
+  {
+    "id": "12-receipt",
+    "title": "Confirmed. Inspectable. Repeat-safe.",
+    "label": "DEVNET TEST ASSETS \u00b7 NO USD VALUE",
+    "caption": "First 10 confirmed claims. One per wallet. Duplicate issuance is guarded onchain.",
+    "text": "The confirmed receipt links the reward transaction and winning NFT. The campaign allows the first ten confirmed claims, once per wallet, with onchain guards against duplicate issuance. These are devnet test assets with no dollar value. Kerf Pocket: play, discover, and inspect the evidence.",
+    "voiceLabel": "Synthetic English narration"
+  }
+]

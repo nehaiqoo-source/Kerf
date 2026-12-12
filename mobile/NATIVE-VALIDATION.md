@@ -1,3 +1,11 @@
+# English narration correction — 12 December 2026
+
+The primary hackathon demo is now **English**, 174.94 seconds (2:55), with stock synthetic Samantha US English narration and English narration subtitles. It reuses the genuine recorded app footage and devnet claim; no extra reward claim was issued. All 12 narration chapters were checked for English-only script content. The video contains an AAC audio track and remains under three minutes. The earlier Hinglish cut is historical.
+
+The English edition uses the same disclosures and footage as the validated cut below: edited real takes, synthetic Easy board, automated real Hard moves, official Fake Wallet, actual devnet payout and no USD value. No new app-code change was needed for the language correction.
+
+---
+
 # Native 0.4.1 and narrated demo — 12 December 2026
 
 The installable 0.4.1 patch was built and passed 12 Kotlin tests and Android lint (0 errors). The opt-in recording integration completed the real native connect/sign → server-ticketed Hard game → devnet token/NFT claim → confirmed receipt flow. Network timeouts encountered in earlier takes led to explicit body lengths, fresh HTTP connections and a bounded IO retry for read/ticket/prepare requests. Claim POST is never automatically repeated.

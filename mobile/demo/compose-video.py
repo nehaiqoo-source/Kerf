@@ -1,8 +1,10 @@
-"""Compose genuine Android captures with synthetic Hinglish narration and English cards."""
+"""Compose genuine Android captures with synthetic narration and English cards."""
 from pathlib import Path
-import subprocess, json, math, sys
+import subprocess, json, math, sys, textwrap
 root=Path(__file__).resolve().parents[1]
-work=root/'artifacts/demo-v04'
+english='--english' in sys.argv
+voice_name='English' if english else 'Hinglish'
+work=root/('artifacts/demo-v04-en' if english else 'artifacts/demo-v04')
 stages=json.loads((work/'stages.json').read_text())
 def run(args):subprocess.run(args,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
 def duration(p):return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(p)],text=True))
@@ -20,14 +22,21 @@ for n,s in enumerate(stages):
 if len(segments)!=len(stages):
  print('Partial render ready:',len(segments),'chapters',flush=True);sys.exit(0)
 (work/'concat.txt').write_text(''.join("file '"+str(p)+"'\n" for p in segments))
-output=root/'artifacts/kerf-v04-full-demo-hinglish.mp4'
-run(['ffmpeg','-y','-f','concat','-safe','0','-i',str(work/'concat.txt'),'-c:v','copy','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-c:a','aac','-b:a','128k','-ar','48000','-movflags','+faststart','-metadata','title=Kerf Pocket — full native Android walkthrough','-metadata','comment=Actual Android emulator capture. Synthetic Hinglish narration. Live CoinGecko/RPC. Official Fake Wallet. Hard gameplay uses real automated moves. Actual devnet token/NFT claim; no USD value. Edited and paced under three minutes.',str(output)])
+output=root/('artifacts/kerf-v04-full-demo-english.mp4' if english else 'artifacts/kerf-v04-full-demo-hinglish.mp4')
+run(['ffmpeg','-y','-f','concat','-safe','0','-i',str(work/'concat.txt'),'-c:v','copy','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-c:a','aac','-b:a','128k','-ar','48000','-movflags','+faststart','-metadata','title=Kerf Pocket — full native Android walkthrough','-metadata',f'comment=Actual Android emulator capture. Synthetic {voice_name} narration. Live CoinGecko/RPC. Official Fake Wallet. Hard gameplay uses real automated moves. Actual devnet token/NFT claim; no USD value. Edited and paced under three minutes.',str(output)])
 def stamp(seconds):
  ms=round(seconds*1000);return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
-srt='';md='# Kerf v0.4 narrated demo\n\nActual native Android emulator footage, edited and paced for a demo under 3 minutes. Synthetic Hinglish voice; English chapter labels. All live market/chain data comes from the deployed service. The Easy demo board is synthetic. Hard gameplay uses automated real moves, not an injected score. Official Fake Wallet approves an actual devnet claim.\n\n'
+srt='';md=f'# Kerf v0.4 narrated demo\n\nActual native Android emulator footage, edited and paced for a demo under 3 minutes. Synthetic {voice_name} voice; English chapter labels. All live market/chain data comes from the deployed service. The Easy demo board is synthetic. Hard gameplay uses automated real moves, not an injected score. Official Fake Wallet approves an actual devnet claim.\n\n'
+cue=0
 for i,(start,length,s) in enumerate(chapters):
- srt+=f'{i+1}\n{stamp(start)} --> {stamp(start+length-.2)}\n{s["title"]}\n{s["caption"]}\n\n'
+ if english:
+  words=s['text'].split();spoken=length-.6
+  for at in range(0,len(words),12):
+   cue+=1;end=min(at+12,len(words));caption=textwrap.fill(' '.join(words[at:end]),width=48)
+   srt+=f'{cue}\n{stamp(start+spoken*at/len(words))} --> {stamp(start+spoken*end/len(words))}\n{caption}\n\n'
+ else:
+  srt+=f'{i+1}\n{stamp(start)} --> {stamp(start+length-.2)}\n{s["title"]}\n{s["caption"]}\n\n'
  md+=f'## {int(start)//60}:{int(start)%60:02} — {s["title"]}\n\n{s["label"]}\n\n{s["text"]}\n\n'
-(root/'artifacts/kerf-v04-full-demo.en.srt').write_text(srt.rstrip()+"\n")
-(root/'demo/TRANSCRIPT.md').write_text(md.rstrip()+"\n")
+(root/('artifacts/kerf-v04-full-demo-english.en.srt' if english else 'artifacts/kerf-v04-full-demo.en.srt')).write_text(srt.rstrip()+"\n")
+(root/('demo/TRANSCRIPT.en.md' if english else 'demo/TRANSCRIPT.md')).write_text(md.rstrip()+"\n")
 print('OUTPUT',output,'seconds',duration(output),flush=True)

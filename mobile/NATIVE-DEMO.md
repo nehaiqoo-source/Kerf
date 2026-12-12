@@ -1,6 +1,6 @@
-# Current full demo — 2 minutes 53 seconds
+# Current full demo — 2 minutes 55 seconds
 
-[Download the narrated current walkthrough](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-v04-full-demo-hinglish.mp4?download=1). Full HD, H.264/AAC with synthetic Hinglish voice and English chapter labels. [English chapter-caption SRT](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-v04-full-demo.en.srt). [Full narration transcript](demo/TRANSCRIPT.md).
+[Download the narrated current walkthrough](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-v04-full-demo-english.mp4?download=1). Full HD, H.264/AAC with synthetic English voice and English chapter labels. [English narration subtitles](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-v04-full-demo-english.en.srt). [Full narration transcript](demo/TRANSCRIPT.en.md).
 
 Covers all four native tabs: touch/arrow puzzle controls and Easy practice; live CoinGecko mission, price and timestamp receipts; camera opening on the emulator and pasted-mint RPC/price/pool evidence; network selection; official Fake Wallet connect and independently verified message signing; server-ticketed Hard play, wallet-approved test-token/NFT claim and confirmed receipt links.
 

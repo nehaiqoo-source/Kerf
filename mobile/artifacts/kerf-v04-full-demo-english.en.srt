@@ -1,0 +1,212 @@
+1
+00:00:00,000 --> 00:00:04,695
+Meet Kerf Pocket: a second look before you swap.
+This native Android
+
+2
+00:00:04,695 --> 00:00:09,389
+app combines a Solana token puzzle, live Coin
+Gecko market missions, token
+
+3
+00:00:09,389 --> 00:00:14,084
+evidence, and wallet verified rewards. This is
+actual emulator footage, edited for
+
+4
+00:00:14,084 --> 00:00:14,867
+the walkthrough.
+
+5
+00:00:15,467 --> 00:00:19,730
+Swipe matching tokens to merge them and build
+your collection. The app
+
+6
+00:00:19,730 --> 00:00:23,992
+tracks score, best score, and moves, with arrow
+controls too. This prepared
+
+7
+00:00:23,992 --> 00:00:27,900
+board is clearly a practice scenario. Easy mode
+never earns rewards.
+
+8
+00:00:28,500 --> 00:00:33,138
+Coin Gecko data drives the experience. The
+largest absolute twenty four hour
+
+9
+00:00:33,138 --> 00:00:37,776
+move among fresh collection prices creates a
+market mission. Select its token
+
+10
+00:00:37,776 --> 00:00:42,414
+to explore the evidence. Market movement
+provides context, not a recommendation to
+
+11
+00:00:42,414 --> 00:00:42,800
+buy.
+
+12
+00:00:43,400 --> 00:00:47,944
+The Market screen shows price, daily change, and
+source attribution. Provider update
+
+13
+00:00:47,944 --> 00:00:52,487
+time is separate from retrieval time: fetching
+data does not prove it
+
+14
+00:00:52,487 --> 00:00:57,031
+is fresh. Refresh requests new data through our
+deployed backend. API keys
+
+15
+00:00:57,031 --> 00:00:58,167
+stay server side.
+
+16
+00:00:58,767 --> 00:01:02,972
+Scan opens the native QR camera. This is an
+emulator camera preview;
+
+17
+00:01:02,972 --> 00:01:07,178
+physical phone decoding is not demonstrated. You
+can also paste a Solana
+
+18
+00:01:07,178 --> 00:01:11,033
+mint address for live checks. Camera frames stay
+on the device.
+
+19
+00:01:11,633 --> 00:01:16,189
+Confirmed Solana RPC reads identify mint and
+freeze authorities. Coin Gecko supplies
+
+20
+00:01:16,189 --> 00:01:20,746
+the onchain price and sampled pool reserves.
+Each check shows its source
+
+21
+00:01:20,746 --> 00:01:25,302
+and timestamps. Reserves are not guaranteed
+execution depth, and missing evidence never
+
+22
+00:01:25,302 --> 00:01:27,200
+means a token is safe.
+
+23
+00:01:27,800 --> 00:01:32,589
+The wallet supports devnet and mainnet
+selection. Market prices describe real mainnet
+
+24
+00:01:32,589 --> 00:01:37,378
+assets, independently of that choice. Reward
+issuance is strictly devnet only. Test
+
+25
+00:01:37,378 --> 00:01:42,168
+rewards are not real USDC or ten dollars, and
+mainnet payouts remain
+
+26
+00:01:42,168 --> 00:01:42,567
+disabled.
+
+27
+00:01:43,167 --> 00:01:47,256
+Here we connect through native Seeker Connect
+over Mobile Wallet Adapter. This
+
+28
+00:01:47,256 --> 00:01:51,344
+demonstration uses the official Fake Wallet. The
+user explicitly approves the connection.
+
+29
+00:01:51,344 --> 00:01:55,433
+Kerf never asks for a seed phrase or a private
+wallet key.
+
+30
+00:01:56,033 --> 00:02:00,083
+Signing a profile receipt proves control of the
+connected wallet for that
+
+31
+00:02:00,083 --> 00:02:04,133
+exact message. Kerf independently verifies its
+signature. This step does not send
+
+32
+00:02:04,133 --> 00:02:08,183
+a transaction or move funds, and a profile
+signature alone does not
+
+33
+00:02:08,183 --> 00:02:09,533
+prove a game score.
+
+34
+00:02:10,133 --> 00:02:14,533
+Rewards require a new server ticketed Hard run.
+To keep this demo
+
+35
+00:02:14,533 --> 00:02:18,933
+short, actual engine moves are automated; no
+score is injected. The server
+
+36
+00:02:18,933 --> 00:02:23,333
+replays the complete transcript. Reaching one
+thousand points unlocks the claim action.
+
+37
+00:02:23,933 --> 00:02:27,600
+Choose Claim tokens and NFT, then approve the
+exact claim message in
+
+38
+00:02:27,600 --> 00:02:31,267
+the wallet. The server verifies both the
+signature and the Hard game
+
+39
+00:02:31,267 --> 00:02:34,933
+proof. It issues ten Kerf test tokens and a
+Metaplex Core winning
+
+40
+00:02:34,933 --> 00:02:36,767
+NFT to that wallet on devnet.
+
+41
+00:02:37,367 --> 00:02:41,985
+The confirmed receipt links the reward
+transaction and winning NFT. The campaign
+
+42
+00:02:41,985 --> 00:02:46,603
+allows the first ten confirmed claims, once per
+wallet, with onchain guards
+
+43
+00:02:46,603 --> 00:02:51,221
+against duplicate issuance. These are devnet
+test assets with no dollar value.
+
+44
+00:02:51,221 --> 00:02:54,300
+Kerf Pocket: play, discover, and inspect the
+evidence.

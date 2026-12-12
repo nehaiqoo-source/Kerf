@@ -16,6 +16,7 @@ for (index,stage) in stages.enumerated(){
  text(stage["title"] as! String,NSRect(x:88,y:385,width:1110,height:270),76,.bold,ink)
  text(stage["label"] as! String,NSRect(x:92,y:686,width:1090,height:100),26,.semibold,peach)
  text(stage["caption"] as! String,NSRect(x:92,y:784,width:1070,height:130),31,.regular,ink)
- text("Actual app capture · Android emulator\nOfficial Fake Wallet · Synthetic Hinglish voice\nRewards are devnet test assets; no USD value.",NSRect(x:92,y:958,width:1100,height:110),22,.regular,soft)
+ let voiceLabel=stage["voiceLabel"] as? String ?? "Synthetic Hinglish narration"
+ text("Actual app capture · Android emulator\nOfficial Fake Wallet · \(voiceLabel)\nRewards are devnet test assets; no USD value.",NSRect(x:92,y:958,width:1100,height:110),22,.regular,soft)
  image.unlockFocus();let bitmap=NSBitmapImageRep(data:image.tiffRepresentation!)!;let png=bitmap.representation(using:.png,properties:[:])!;try png.write(to:URL(fileURLWithPath:root+"/"+(stage["id"] as! String)+"-card.png"))
 }
