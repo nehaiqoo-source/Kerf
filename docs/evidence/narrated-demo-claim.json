@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-12-12T04:31:15.657Z",
+  "recording": "kerf-v04-full-demo-hinglish.mp4",
+  "note": "Actual devnet claim from opt-in Android recording using official Fake Wallet and automated real Hard moves.",
+  "owner": "H4YdwcEYSTHhWTG7egyELfCVCQTpgtXfhwrFCYf4u9fh",
+  "network": "devnet",
+  "campaign": "kerf-devnet-v1",
+  "active": true,
+  "mainnetActive": false,
+  "mint": "9r8j3cc93QseZiEy9T7QeHfLQHgMd72y5f7QGBi1EYvg",
+  "amount": 10,
+  "symbol": "KERF TEST",
+  "threshold": 1000,
+  "limit": 10,
+  "claimedSlots": 3,
+  "claimed": true,
+  "issuer": "9P91hHsAGwpziWm6qjEFGRHJVvi2e4LpYa6hSzwE6pG",
+  "asset": "DpiENoHBgxWeNC9tRxL2um5to2XnJ22ycnfFvGrUJsK6",
+  "signature": "59h9qMPpEvoi3ZGC2xyQSremtqLjGJHdhXyvRSzXbiHssB3rnAesb1r9T6GtVNVprJfjT6N5zEDLg9XeSdLVArCb",
+  "tokenAccount": "GmtJKkWgieAGmXpedTR4jREFhmhnNnf3t5k82v387YL8",
+  "balanceRaw": "10000000"
+}

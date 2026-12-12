@@ -4,7 +4,7 @@
 
 The current **Seeker Mobile Apps** entry is a native Kotlin/Jetpack Compose token puzzle with live CoinGecko market missions, camera/mint evidence and wallet-signed game receipts.
 
-- [Install the native Android APK](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.0/kerf-native.apk)
+- [Install the native Android APK](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-native.apk)
 - [Native app setup, CoinGecko/Solana Mobile usage and screenshots](mobile/README.md)
 - [Actual native validation](mobile/NATIVE-VALIDATION.md) · [Demo script](mobile/NATIVE-DEMO.md) · [Submission fields](docs/MOBILE-SUBMISSION.md)
 

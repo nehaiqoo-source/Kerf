@@ -11,8 +11,8 @@ android {
         applicationId = "com.kerf.pocket"
         minSdk = 28
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "0.4.1"
 
         buildConfigField("String", "KERF_API_BASE", "\"${(findProperty("KERF_API_BASE") as String? ?: "").replace("\\", "\\\\").replace("\"", "\\\"")}\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

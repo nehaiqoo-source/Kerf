@@ -1,3 +1,15 @@
+# Native 0.4.1 and narrated demo — 12 December 2026
+
+The installable 0.4.1 patch was built and passed 12 Kotlin tests and Android lint (0 errors). The opt-in recording integration completed the real native connect/sign → server-ticketed Hard game → devnet token/NFT claim → confirmed receipt flow. Network timeouts encountered in earlier takes led to explicit body lengths, fresh HTTP connections and a bounded IO retry for read/ticket/prepare requests. Claim POST is never automatically repeated.
+
+The finished narrated video is 172.72 seconds, 1920×1080, H.264 with 48 kHz stereo AAC. Frames across all chapters were visually reviewed; an audio track and its measured signal were verified. Synthetic speech was generated from the committed Hindi/Hinglish script using macOS stock Lekha. The voice was not cloned; no music was added. Audio was normalized. This environment did not support listening to the returned audio preview, so no listening-based quality claim is made.
+
+Sources are genuine edited emulator captures. The demo explicitly labels synthetic Easy practice, automated actual Hard moves, official Fake Wallet, actual devnet reward issuance and no monetary value. Physical QR decoding and Seeker hardware are not demonstrated. The Fake Wallet prompt's unverified dapp-domain association is distinct from the app's independently verified Ed25519 message signature.
+
+Three actual campaign claims were confirmed after recording; seven slots remained. [Recording claim evidence](../docs/evidence/narrated-demo-claim.json). The video still needs the operator's YouTube/Loom/X upload before the form can be completed. No submission was made.
+
+---
+
 # Native v0.4 validation — 12 December 2026
 
 | Check | Actual result |

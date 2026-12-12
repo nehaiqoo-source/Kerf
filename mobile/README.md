@@ -4,7 +4,11 @@
 
 A native Solana token puzzle: swipe matching tokens, explore live CoinGecko market missions, inspect a token from a camera QR or mint address, and sign a local game receipt with your Android wallet. Kotlin + Jetpack Compose, scaffolded with the official `solana-mobile` CLI. This v0.4 app has no WebView.
 
-[Download installable APK](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.0/kerf-native.apk) · [Release and checksum](https://github.com/nehaiqoo-source/Kerf/releases/tag/v0.4.0) · [Demo script](NATIVE-DEMO.md) · [Validation](NATIVE-VALIDATION.md)
+[Download installable APK](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-native.apk) · [Release and checksum](https://github.com/nehaiqoo-source/Kerf/releases/tag/v0.4.1) · [Demo script](NATIVE-DEMO.md) · [Validation](NATIVE-VALIDATION.md)
+
+## Full narrated walkthrough
+
+[Watch or download the current 2:53 demo](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-v04-full-demo-hinglish.mp4?download=1). Actual app capture with synthetic Hinglish narration and English chapter labels: gameplay, live prices/missions, native camera/mint evidence, network selection, official Fake Wallet connect/sign, automated real Hard moves and an actual devnet token/NFT claim. [Recording method and transcript](demo/README.md).
 
 ## Install and play
 

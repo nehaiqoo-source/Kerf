@@ -5,3 +5,5 @@ android/.local/
 *.jks
 
 artifacts/*.mp4
+
+artifacts/demo-v04/

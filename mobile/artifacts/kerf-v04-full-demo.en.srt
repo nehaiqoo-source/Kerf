@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:14,533
+A second look before you swap.
+Touch-first Solana token puzzle. Kotlin + Jetpack Compose.
+
+2
+00:00:14,733 --> 00:00:27,967
+Swipe tokens. Build your trail.
+Swipe + arrow controls. Local score, best and saved progress.
+
+3
+00:00:28,167 --> 00:00:42,033
+Market data drives the mission.
+Fresh collection prices choose the largest absolute 24-hour move.
+
+4
+00:00:42,233 --> 00:00:56,033
+See the source and its time.
+Provider update time is separate from retrieval time. Keys stay server-side.
+
+5
+00:00:56,233 --> 00:01:09,467
+Scan a mint, or paste an address.
+Camera opened on emulator. Physical QR decoding is not demonstrated.
+
+6
+00:01:09,667 --> 00:01:24,367
+Evidence before assumptions.
+Mint/freeze authorities, onchain price and sampled pool reserves.
+
+7
+00:01:24,567 --> 00:01:37,767
+Two networks. Clear boundaries.
+Mainnet market data. Reward issuance is strictly devnet-only.
+
+8
+00:01:37,967 --> 00:01:51,967
+Native wallet approval.
+Seeker Connect over Mobile Wallet Adapter. No seed phrases requested.
+
+9
+00:01:52,167 --> 00:02:06,067
+Verify the exact signed message.
+Independent Ed25519 verification. A profile signature does not prove gameplay.
+
+10
+00:02:06,267 --> 00:02:20,833
+A replay-verified Hard run.
+Server-signed seed + complete move transcript. Reach 1,000 points.
+
+11
+00:02:21,033 --> 00:02:34,667
+Claim tokens and the winning NFT.
+10 KERF TEST + one Metaplex Core NFT. Exact claim requires wallet approval.
+
+12
+00:02:34,867 --> 00:02:52,467
+Confirmed. Inspectable. Repeat-safe.
+First 10 confirmed claims. One per wallet. Duplicate issuance is guarded onchain.

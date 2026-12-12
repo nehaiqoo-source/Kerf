@@ -1,3 +1,21 @@
+# Current full demo — 2 minutes 53 seconds
+
+[Download the narrated current walkthrough](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-v04-full-demo-hinglish.mp4?download=1). Full HD, H.264/AAC with synthetic Hinglish voice and English chapter labels. [English chapter-caption SRT](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.4.1/kerf-v04-full-demo.en.srt). [Full narration transcript](demo/TRANSCRIPT.md).
+
+Covers all four native tabs: touch/arrow puzzle controls and Easy practice; live CoinGecko mission, price and timestamp receipts; camera opening on the emulator and pasted-mint RPC/price/pool evidence; network selection; official Fake Wallet connect and independently verified message signing; server-ticketed Hard play, wallet-approved test-token/NFT claim and confirmed receipt links.
+
+These are genuine app captures across edited live takes. The Easy demo board is synthetic. Hard moves are automated through the actual engine and replayed on the server, with no injected score. The reward is an actual Solana devnet issuance, not mainnet value. Camera opening is shown; physical QR decoding and Seeker hardware remain untested. The voice is stock synthetic narration, not a cloned person. The Fake Wallet prompt reports unverified app-domain association; the later message signature is independently verified.
+
+The successful recording used native 0.4.1 for the wallet/reward flow. Its networking patch sends explicit JSON body lengths, closes idle HTTP connections and permits one bounded retry of read/ticket/prepare requests after IO failure. Minting claims are not blindly retried. Build, 12 Kotlin tests and lint passed; the opt-in native recording test completed a real claim. Earlier market/camera takes use the same unchanged UI from 0.4.0. Three of ten campaign claims were consumed after recording; seven remained at validation time.
+
+[Recorded claim evidence](../docs/evidence/narrated-demo-claim.json). [Reproducible recording workflow](demo/README.md).
+
+Upload this MP4 to **YouTube, Loom or X**, make it viewable by anyone with its link, and use that actual URL in the form. The GitHub download alone is not claimed to satisfy that video-host field. The submission has not been sent.
+
+---
+
+## Earlier demo notes
+
 # Kerf Pocket — demo under 3 minutes
 
 Use the native v0.4 APK. The historical v0.3 [silent emulator recording](https://github.com/nehaiqoo-source/Kerf/releases/download/v0.3.0/kerf-native-demo.mp4) shows real interactions and is slowed for readability, but predates devnet payouts. Use the v0.4 claim screenshots and a fresh recording for the current reward flow. It uses a synthetic practice board, **live** CoinGecko/RPC evidence and the official **Fake Wallet** on devnet. It is not evidence of real rewards or a funded wallet. No transaction is signed.
